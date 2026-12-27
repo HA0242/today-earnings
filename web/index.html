@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>今天挣了多少钱</title>
+  <meta name="description" content="按月薪和上班时间段，实时算出今天挣了多少钱。数据只存在本机。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <!-- 状态栏颜色：iOS 按这里着色。深色模式由 app.js 动态改成深色 -->
+  <meta name="theme-color" id="theme-color" content="#ffffff">
+  <!-- 添加到 iPhone 主屏幕后全屏打开 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- 用 default 而不是 black-translucent：后者在新版 iOS 上会让页面底部少一截 -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="挣了多少钱">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view" aria-live="off"></main>
+    <nav id="tabbar" aria-label="主导航">
+      <button data-action="tab" data-tab="home" aria-label="首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>首页</span>
+      </button>
+      <button data-action="tab" data-tab="calendar" aria-label="日历">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v2M17 3v2M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>日历</span>
+      </button>
+      <button data-action="tab" data-tab="stats" aria-label="统计">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span>统计</span>
+      </button>
+      <button data-action="tab" data-tab="settings" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+  </div>
+  <div id="sheet-root"></div>
+  <div id="dialog-root"></div>
+  <div id="toast" role="status"></div>
+  <input type="file" id="import-file" accept=".json,application/json,text/plain" hidden>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
